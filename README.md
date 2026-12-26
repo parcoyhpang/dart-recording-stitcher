@@ -1,18 +1,56 @@
 # DART Recording Stitcher
 
 <p align="center">
-  <img src="assets/icon_256.png" width="128" alt="DART Recording Stitcher icon">
+  <img src="assets/icon_256.png" width="112" alt="DART Recording Stitcher icon">
 </p>
 
 <p align="center">
-  <strong>Rebuild segmented DART/FTR court recordings on your machine — no uploads.</strong>
+  <strong>Rebuild segmented DART/FTR court recordings on your machine. No uploads.</strong>
+</p>
+
+<p align="center">
+  <a href="https://github.com/parcoyhpang/dart-recording-stitcher/releases"><img alt="Release" src="https://img.shields.io/github/v/release/parcoyhpang/dart-recording-stitcher?style=flat-square"></a>
+  <img alt="Platforms" src="https://img.shields.io/badge/platform-macOS%20%7C%20Windows-444?style=flat-square">
+  <img alt="Python" src="https://img.shields.io/badge/python-3.11%2B-3776AB?style=flat-square&logo=python&logoColor=white">
+  <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green?style=flat-square"></a>
+</p>
+
+<p align="center">
+  <img src="docs/screenshots/hero.png" alt="DART Recording Stitcher main window and Preferences" width="900">
 </p>
 
 Scan timestamped `.trm` / audio files, detect adjournment gaps, preview sections, and stitch
 them with ffmpeg. Built for local court-recording workflows.
 
 > [!IMPORTANT]
-> Written mainly for personal use — expectably (but tolerably) buggy. Apologies in advance ;)
+> Written mainly for personal use, so expect (tolerable) bugs. Apologies in advance ;)
+
+> [!NOTE]
+> This is an independent project. It is not affiliated with or endorsed by For The Record (FTR),
+> the Hong Kong Judiciary, or any court. You are responsible for complying with the rules that
+> govern your use of court recordings.
+
+## Screenshots
+
+<table>
+  <tr>
+    <td width="60%"><img src="docs/screenshots/main.png" alt="Main window with a scanned sample folder"></td>
+    <td width="40%"><img src="docs/screenshots/about.png" alt="About window"></td>
+  </tr>
+  <tr>
+    <td align="center"><sub>Scan &amp; preview: 10 segments from two courtrooms, grouped into 4 sections by gap</sub></td>
+    <td align="center"><sub>About window</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/preferences.png" alt="Preferences window" width="640"></td>
+  </tr>
+  <tr>
+    <td colspan="2" align="center"><sub>Preferences: input, sections, audio, output and advanced settings</sub></td>
+  </tr>
+</table>
+
+Screenshots use synthetic sample data (sine-tone clips, not real hearings). Regenerate them with
+`scripts/make_sample_data.sh` and `scripts/take_screenshots.py` (macOS).
 
 ## Download
 
@@ -199,8 +237,7 @@ pytest
 
 ## Contributing
 
-Contributions are welcome. Open an issue or pull request with a clear description of the
-change and how you tested it.
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Bug reports
 

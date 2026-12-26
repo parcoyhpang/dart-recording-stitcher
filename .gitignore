@@ -12,3 +12,5 @@ _validation/
 assets/icon.iconset/
 *.dmg
 *.spec.bak
+Sample Hearings/
+*.trm
