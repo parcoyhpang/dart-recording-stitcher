@@ -11,7 +11,7 @@ from ..resources import load_app_icon
 from .theme_manager import ThemeManager
 
 APP_NAME = "DART Recording Stitcher"
-APP_VERSION = "0.1.0"
+APP_VERSION = "0.1.1"
 AUTHOR_NAME = "Parco Y.H. Pang"
 WEBSITE_URL = "https://parcopang.com"
 GITHUB_URL = "https://github.com/parcoyhpang"

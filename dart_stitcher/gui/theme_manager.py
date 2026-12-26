@@ -7,12 +7,14 @@ class ThemeManager:
 
     def __init__(self, preference: str = "system") -> None:
         self.preference = preference
+        self._apply_app_appearance(preference)
         self.is_dark_mode = self._resolve_dark(preference)
         self._build_palette()
 
     def refresh(self, preference: str | None = None) -> None:
         if preference is not None:
             self.preference = preference
+        self._apply_app_appearance(self.preference)
         self.is_dark_mode = self._resolve_dark(self.preference)
         self._build_palette()
 
@@ -22,6 +24,25 @@ class ThemeManager:
         if preference == "light":
             return False
         return self._detect_system_dark()
+
+    @staticmethod
+    def _apply_app_appearance(preference: str) -> None:
+        """Switch native controls to match the chosen theme.
+
+        Without this, forcing Light while the OS is in Dark Mode (or vice versa)
+        leaves native labels and fields drawing light text on a light background.
+        """
+        app = wx.GetApp()
+        if app is None or not hasattr(app, "SetAppearance"):
+            return
+        appearance = {
+            "light": wx.App.Appearance.Light,
+            "dark": wx.App.Appearance.Dark,
+        }.get(preference, wx.App.Appearance.System)
+        try:
+            app.SetAppearance(appearance)
+        except Exception:
+            pass
 
     @staticmethod
     def _detect_system_dark() -> bool:
