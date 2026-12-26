@@ -61,7 +61,13 @@ def build() -> None:
             shutil.rmtree(iconset)
         iconset.mkdir()
         for name, size in MAC_SIZES.items():
-            _fit_square(master, size).save(iconset / name, format="PNG")
+            path = iconset / name
+            _fit_square(master, size).save(path, format="PNG", dpi=(72, 72))
+            subprocess.run(
+                ["sips", "-s", "dpiWidth", "72", "-s", "dpiHeight", "72", str(path)],
+                check=True,
+                capture_output=True,
+            )
         icns = ASSETS / "icon.icns"
         subprocess.run(
             ["iconutil", "-c", "icns", str(iconset), "-o", str(icns)],
